@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T10:05:29.233Z",
+  "at": "2026-12-31T11:13:37.502Z",
   "items": {
     "HUB-01": {
       "url": "https://github.com/brionac626/social-radar-docs-hub/milestone/1",
@@ -107,23 +107,25 @@
     },
     "BE-01": {
       "url": "https://github.com/brionac626/social-radar-backend/milestone/1",
-      "closed": false,
+      "closed": true,
       "tasks": [
         {
           "url": "https://github.com/brionac626/social-radar-backend/issues/1",
-          "done": false,
+          "done": true,
           "tags": [
             "feature",
             "P0",
+            "accepted",
             "v0.1"
           ]
         },
         {
           "url": "https://github.com/brionac626/social-radar-backend/issues/2",
-          "done": false,
+          "done": true,
           "tags": [
             "feature",
             "P0",
+            "accepted",
             "v0.1"
           ]
         }
@@ -299,23 +301,25 @@
     },
     "FE-01": {
       "url": "https://github.com/brionac626/social-radar-frontend/milestone/1",
-      "closed": false,
+      "closed": true,
       "tasks": [
         {
           "url": "https://github.com/brionac626/social-radar-frontend/issues/1",
-          "done": false,
+          "done": true,
           "tags": [
             "feature",
             "P0",
+            "accepted",
             "v0.1"
           ]
         },
         {
           "url": "https://github.com/brionac626/social-radar-frontend/issues/2",
-          "done": false,
+          "done": true,
           "tags": [
             "feature",
             "P0",
+            "accepted",
             "v0.1"
           ]
         }
