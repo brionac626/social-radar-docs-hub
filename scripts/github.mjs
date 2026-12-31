@@ -22,10 +22,17 @@ const api = (path, body) =>
               k + "=" + v,
             ]),
           ]
-        : ["--paginate", "--slurp"]),
+        : []),
     ),
   );
-const list = (path) => api(path).flat();
+function list(path) {
+  const rows = [];
+  for (let page = 1; ; page++) {
+    const batch = api(path + "&page=" + page);
+    rows.push(...batch);
+    if (batch.length < 100) return rows;
+  }
+}
 const labels =
   "feature bug docs refactor test chore P0 P1 P2 blocked in-progress review accepted v0.1 v0.2 v0.3 collector api ai database ui analytics cross-repo external-dependency".split(
     " ",

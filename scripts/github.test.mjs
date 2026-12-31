@@ -36,7 +36,7 @@ test("Seed twice, accept one milestone and preserve snapshot on GitHub failure",
       return "url";
     }
     if (a.includes("--jq")) return "public";
-    if (a.includes("--paginate")) return JSON.stringify([store[route]]);
+    if (a[1].includes("per_page=")) return JSON.stringify(store[route]);
     const entry = { number: store[route].length + 1, state: "open" };
     a.forEach((v, i) => {
       if (v === "-f") {
