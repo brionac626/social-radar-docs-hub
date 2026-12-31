@@ -37,7 +37,11 @@ services:
   backend:
     profiles: [product]
     build: ../social-radar-backend
-    environment: *database
+    environment:
+      <<: *database
+      PTT_ENABLED: ${PTT_ENABLED:-false}
+      PTT_RETENTION_DAYS: ${PTT_RETENTION_DAYS:-7}
+      AUTHOR_PSEUDONYM_SECRET: ${AUTHOR_PSEUDONYM_SECRET:-}
     depends_on:
       migrate: {condition: service_completed_successfully}
     ports: ["127.0.0.1:8000:8000"]

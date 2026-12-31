@@ -28,6 +28,7 @@ import Diagram from '../../Diagram.astro'
  SOURCES ||--o{ MONITOR_TARGETS : tracks
  MONITOR_TARGETS ||--o{ COLLECTION_JOBS : runs
  SOURCES ||--o{ POSTS : provides
+ MONITOR_TARGETS o|--o{ POSTS : monitors
  AUTHORS ||--o{ POSTS : writes
  AUTHORS ||--o{ COMMENTS : writes
  POSTS ||--o{ COMMENTS : receives

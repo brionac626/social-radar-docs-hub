@@ -4,7 +4,7 @@ title: 資料與分析規格
 ## 來源驗證紀錄
 兩個收集器尚未上線。上線前在 BE-02、BE-03 記錄授權範圍、時間、可用欄位、配額和刪除要求。
 
-- PTT 預設每五分鐘輪詢允許存取的 Gossiping、HatePolitics、Stock、Tech_Job、Lifeismoney、C_Chat。按平台與文章 ID 更新，推噓箭頭各算一筆，保留時間、原文連結。遇限制即停，刪文時清除內容與索引。
+- PTT 目前由 [CLI](/ptt/) 手動執行，BE-04 預計每五分鐘輪詢允許存取的 Gossiping、HatePolitics、Stock、Tech_Job、Lifeismoney、C_Chat。按平台與文章 ID 更新，推噓箭頭各算一筆，保留時間、原文連結。遇限制即停，刪文時清除內容與索引。
 - Threads 依[官方公開搜尋](https://www.postman.com/meta/threads/request/34203612-b3b2c12a-7ce6-4d86-a3c6-6d31e3b66ea1)每十五分鐘查詢獨立關鍵字，另按剩餘配額追蹤 PTT 新詞。記錄查詢詞、游標和來源，跨查詢按貼文 ID 去重。401 停用並提示更新授權，429 等待重試時間。不可取得的回覆不計入。
 - 保存期限預設七天，平台要求更短時從嚴。平台內以帶密鑰的代碼替換帳號，不跨平台合併個人。只匯出去識別化統計，原始文字不進日誌或版本庫。
 
