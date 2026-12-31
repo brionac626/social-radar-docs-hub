@@ -6,8 +6,8 @@ jobs:
   verify:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
         with:
           node-version: 24
           cache: npm
@@ -15,9 +15,16 @@ jobs:
       - run: |
           export POSTGRES_PASSWORD=$(openssl rand -hex 24)
           docker compose config -q
-          docker compose up -d --wait
+          docker compose up --build -d --wait
           curl -fsS --retry 15 --retry-all-errors http://localhost:4321/ > /dev/null
           curl -fsS --retry 15 --retry-all-errors http://localhost:4010/api/v1/topics  -o /tmp/topics.json
           grep 通勤 /tmp/topics.json
           node scripts/mock.test.mjs
           docker compose exec -T db psql -U postgres radar -c 'select vector_dims(array[1,2]::vector)'
+          docker compose down
+      - name: Product integration on isolated database
+        run: |
+          git clone --depth 1 https://github.com/brionac626/social-radar-backend.git ../social-radar-backend
+          git clone --depth 1 https://github.com/brionac626/social-radar-frontend.git ../social-radar-frontend
+          export POSTGRES_PASSWORD=$(openssl rand -hex 24)
+          bash scripts/product-check.sh

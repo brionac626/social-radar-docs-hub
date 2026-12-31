@@ -1,0 +1,8 @@
+.git
+.env*
+node_modules
+.astro
+dist
+public/scalar
+public/api.yaml
+*.dump

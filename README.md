@@ -14,7 +14,7 @@ npm run dev
 開啟 [進度儀表板](http://localhost:4321/) 或 [API 參考](http://localhost:4321/api/)。另開終端執行 `npm run mock`，測試 `curl http://localhost:4010/api/v1/topics`。開發時修改規格後重啟 dev。首次建庫前複製 .env.example 為 .env，填入隨機 POSTGRES_PASSWORD。
 
 ## 本機整合
-在 Linux 安裝依賴並建置後執行 `docker compose up -d`。其他平台建議使用原生 npm 開啟文件及 Mock，僅執行 `docker compose up -d db`。資料庫 5432，文件 4321，Mock 4010。product profile 待前後端有 Dockerfile 再開啟。Compose 文件服務讀取 dist，更新後重新 build。執行 `docker compose down` 保留資料卷。
+只啟動 Hub 時執行 `docker compose up -d --build`。資料庫 5432，文件 4321，Mock 4010。文件服務在容器內建置，拉取新快照後加 --build 重新啟動。執行 `docker compose down` 保留資料卷。
 
 ## 發布與進度
 三倉需已提交 main 且 origin 指向 brionac626 對應 HTTPS 遠端。使用已登入、具建倉與推送 workflow 權限的 gh。設定 Git 的 GitHub 認證後執行 `bash scripts/publish.sh`。它會檢查三個既有公開倉庫、非強制推送、依 ID 補建 18 個里程碑與 36 張 Issues、同步進度。可重跑，勿變更標題 ID。若遠端有不同歷史，先檢查差異。
@@ -23,3 +23,18 @@ npm run dev
 
 Issue 驗收後加 accepted 並以 completed 關閉，兩項任務均通過再關閉 Milestone。進度頁只依遠端驗收計數。各版由 Hub 維護者依產品需求逐項記錄測試證據並手動建立 release。文件用繁體中文，功能分支開 PR 至 main，採 Conventional Commits。修改契約先升版本、更新例子和下游型別，再檢查整合測試。
 發布時將驗收紀錄連結填入 data/releases.json 的 evidence。只有全數任務通過且有驗收紀錄時才顯示已驗收。
+
+## Batch 04 · 產品整合
+三個公開倉庫放在同層，使用 main。在 Hub 根目錄，首次啟動前從 .env.example 複製 .env，設定隨機 POSTGRES_PASSWORD。已有資料卷須使用原密碼。先備份既有資料庫，啟動流程會執行 Alembic 升級。
+
+```sh
+docker compose --profile product up -d --build
+docker compose --profile product ps -a
+curl -fsS http://127.0.0.1:3000/api/v1/health
+```
+
+開啟 http://localhost:3000 與 /system。預設 hybrid 由 Next.js 代理連到 FastAPI 與 Prism，首頁只有服務健康狀態是真實結果。DATA_MODE=mock 使用 MSW，live 僅查 FastAPI。資料庫會建立六個核心資料表及停用的 PTT、Threads 來源與六個看板。此版本不會收集貼文。
+
+db 就緒後 migrate 一次性執行遷移與初始化，正常結束碼為 0。若失敗，查看 docker compose --profile product logs migrate db。修正設定後重跑啟動指令。使用 docker compose --profile product down 停止，保留資料卷。資料庫回退會刪表，請勿用於正式資料。
+
+CI 的 scripts/product-check.sh 會建立獨立專案，透過前端代理驗證健康檢查與模擬議題，停止測試資料庫確認 HTTP 503，復原後確認 HTTP 200。禁止對日常資料庫執行中斷測試。
