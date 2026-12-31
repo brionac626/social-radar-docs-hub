@@ -1,1 +1,445 @@
-{"at":null,"items":{}}
+{
+  "at": "2026-12-31T10:05:29.233Z",
+  "items": {
+    "HUB-01": {
+      "url": "https://github.com/brionac626/social-radar-docs-hub/milestone/1",
+      "closed": true,
+      "tasks": [
+        {
+          "url": "https://github.com/brionac626/social-radar-docs-hub/issues/1",
+          "done": true,
+          "tags": [
+            "docs",
+            "P0",
+            "accepted",
+            "v0.1"
+          ]
+        },
+        {
+          "url": "https://github.com/brionac626/social-radar-docs-hub/issues/2",
+          "done": true,
+          "tags": [
+            "docs",
+            "P0",
+            "accepted",
+            "v0.1"
+          ]
+        }
+      ]
+    },
+    "HUB-02": {
+      "url": "https://github.com/brionac626/social-radar-docs-hub/milestone/2",
+      "closed": true,
+      "tasks": [
+        {
+          "url": "https://github.com/brionac626/social-radar-docs-hub/issues/3",
+          "done": true,
+          "tags": [
+            "docs",
+            "P0",
+            "accepted",
+            "v0.1"
+          ]
+        },
+        {
+          "url": "https://github.com/brionac626/social-radar-docs-hub/issues/4",
+          "done": true,
+          "tags": [
+            "docs",
+            "P0",
+            "accepted",
+            "v0.1"
+          ]
+        }
+      ]
+    },
+    "HUB-03": {
+      "url": "https://github.com/brionac626/social-radar-docs-hub/milestone/3",
+      "closed": true,
+      "tasks": [
+        {
+          "url": "https://github.com/brionac626/social-radar-docs-hub/issues/5",
+          "done": true,
+          "tags": [
+            "docs",
+            "P0",
+            "accepted",
+            "v0.1"
+          ]
+        },
+        {
+          "url": "https://github.com/brionac626/social-radar-docs-hub/issues/6",
+          "done": true,
+          "tags": [
+            "docs",
+            "P0",
+            "accepted",
+            "v0.1"
+          ]
+        }
+      ]
+    },
+    "HUB-04": {
+      "url": "https://github.com/brionac626/social-radar-docs-hub/milestone/4",
+      "closed": true,
+      "tasks": [
+        {
+          "url": "https://github.com/brionac626/social-radar-docs-hub/issues/7",
+          "done": true,
+          "tags": [
+            "docs",
+            "P0",
+            "accepted",
+            "v0.1"
+          ]
+        },
+        {
+          "url": "https://github.com/brionac626/social-radar-docs-hub/issues/8",
+          "done": true,
+          "tags": [
+            "docs",
+            "P0",
+            "accepted",
+            "v0.1"
+          ]
+        }
+      ]
+    },
+    "BE-01": {
+      "url": "https://github.com/brionac626/social-radar-backend/milestone/1",
+      "closed": false,
+      "tasks": [
+        {
+          "url": "https://github.com/brionac626/social-radar-backend/issues/1",
+          "done": false,
+          "tags": [
+            "feature",
+            "P0",
+            "v0.1"
+          ]
+        },
+        {
+          "url": "https://github.com/brionac626/social-radar-backend/issues/2",
+          "done": false,
+          "tags": [
+            "feature",
+            "P0",
+            "v0.1"
+          ]
+        }
+      ]
+    },
+    "BE-02": {
+      "url": "https://github.com/brionac626/social-radar-backend/milestone/2",
+      "closed": false,
+      "tasks": [
+        {
+          "url": "https://github.com/brionac626/social-radar-backend/issues/3",
+          "done": false,
+          "tags": [
+            "feature",
+            "P0",
+            "v0.1"
+          ]
+        },
+        {
+          "url": "https://github.com/brionac626/social-radar-backend/issues/4",
+          "done": false,
+          "tags": [
+            "feature",
+            "P0",
+            "v0.1"
+          ]
+        }
+      ]
+    },
+    "BE-03": {
+      "url": "https://github.com/brionac626/social-radar-backend/milestone/3",
+      "closed": false,
+      "tasks": [
+        {
+          "url": "https://github.com/brionac626/social-radar-backend/issues/5",
+          "done": false,
+          "tags": [
+            "feature",
+            "P0",
+            "v0.1"
+          ]
+        },
+        {
+          "url": "https://github.com/brionac626/social-radar-backend/issues/6",
+          "done": false,
+          "tags": [
+            "feature",
+            "P0",
+            "v0.1"
+          ]
+        }
+      ]
+    },
+    "BE-04": {
+      "url": "https://github.com/brionac626/social-radar-backend/milestone/4",
+      "closed": false,
+      "tasks": [
+        {
+          "url": "https://github.com/brionac626/social-radar-backend/issues/7",
+          "done": false,
+          "tags": [
+            "feature",
+            "P0",
+            "v0.1"
+          ]
+        },
+        {
+          "url": "https://github.com/brionac626/social-radar-backend/issues/8",
+          "done": false,
+          "tags": [
+            "feature",
+            "P0",
+            "v0.1"
+          ]
+        }
+      ]
+    },
+    "BE-05": {
+      "url": "https://github.com/brionac626/social-radar-backend/milestone/5",
+      "closed": false,
+      "tasks": [
+        {
+          "url": "https://github.com/brionac626/social-radar-backend/issues/9",
+          "done": false,
+          "tags": [
+            "feature",
+            "P0",
+            "v0.2"
+          ]
+        },
+        {
+          "url": "https://github.com/brionac626/social-radar-backend/issues/10",
+          "done": false,
+          "tags": [
+            "feature",
+            "P0",
+            "v0.2"
+          ]
+        }
+      ]
+    },
+    "BE-06": {
+      "url": "https://github.com/brionac626/social-radar-backend/milestone/6",
+      "closed": false,
+      "tasks": [
+        {
+          "url": "https://github.com/brionac626/social-radar-backend/issues/11",
+          "done": false,
+          "tags": [
+            "feature",
+            "P0",
+            "v0.2"
+          ]
+        },
+        {
+          "url": "https://github.com/brionac626/social-radar-backend/issues/12",
+          "done": false,
+          "tags": [
+            "feature",
+            "P0",
+            "v0.2"
+          ]
+        }
+      ]
+    },
+    "BE-07": {
+      "url": "https://github.com/brionac626/social-radar-backend/milestone/7",
+      "closed": false,
+      "tasks": [
+        {
+          "url": "https://github.com/brionac626/social-radar-backend/issues/13",
+          "done": false,
+          "tags": [
+            "feature",
+            "P1",
+            "v0.3"
+          ]
+        },
+        {
+          "url": "https://github.com/brionac626/social-radar-backend/issues/14",
+          "done": false,
+          "tags": [
+            "feature",
+            "P1",
+            "v0.3"
+          ]
+        }
+      ]
+    },
+    "BE-08": {
+      "url": "https://github.com/brionac626/social-radar-backend/milestone/8",
+      "closed": false,
+      "tasks": [
+        {
+          "url": "https://github.com/brionac626/social-radar-backend/issues/15",
+          "done": false,
+          "tags": [
+            "feature",
+            "P1",
+            "v0.3"
+          ]
+        },
+        {
+          "url": "https://github.com/brionac626/social-radar-backend/issues/16",
+          "done": false,
+          "tags": [
+            "feature",
+            "P1",
+            "v0.3"
+          ]
+        }
+      ]
+    },
+    "FE-01": {
+      "url": "https://github.com/brionac626/social-radar-frontend/milestone/1",
+      "closed": false,
+      "tasks": [
+        {
+          "url": "https://github.com/brionac626/social-radar-frontend/issues/1",
+          "done": false,
+          "tags": [
+            "feature",
+            "P0",
+            "v0.1"
+          ]
+        },
+        {
+          "url": "https://github.com/brionac626/social-radar-frontend/issues/2",
+          "done": false,
+          "tags": [
+            "feature",
+            "P0",
+            "v0.1"
+          ]
+        }
+      ]
+    },
+    "FE-02": {
+      "url": "https://github.com/brionac626/social-radar-frontend/milestone/2",
+      "closed": false,
+      "tasks": [
+        {
+          "url": "https://github.com/brionac626/social-radar-frontend/issues/3",
+          "done": false,
+          "tags": [
+            "feature",
+            "P0",
+            "v0.1"
+          ]
+        },
+        {
+          "url": "https://github.com/brionac626/social-radar-frontend/issues/4",
+          "done": false,
+          "tags": [
+            "feature",
+            "P0",
+            "v0.1"
+          ]
+        }
+      ]
+    },
+    "FE-03": {
+      "url": "https://github.com/brionac626/social-radar-frontend/milestone/3",
+      "closed": false,
+      "tasks": [
+        {
+          "url": "https://github.com/brionac626/social-radar-frontend/issues/5",
+          "done": false,
+          "tags": [
+            "feature",
+            "P0",
+            "v0.1"
+          ]
+        },
+        {
+          "url": "https://github.com/brionac626/social-radar-frontend/issues/6",
+          "done": false,
+          "tags": [
+            "feature",
+            "P0",
+            "v0.2"
+          ]
+        }
+      ]
+    },
+    "FE-04": {
+      "url": "https://github.com/brionac626/social-radar-frontend/milestone/4",
+      "closed": false,
+      "tasks": [
+        {
+          "url": "https://github.com/brionac626/social-radar-frontend/issues/7",
+          "done": false,
+          "tags": [
+            "feature",
+            "P0",
+            "v0.2"
+          ]
+        },
+        {
+          "url": "https://github.com/brionac626/social-radar-frontend/issues/8",
+          "done": false,
+          "tags": [
+            "feature",
+            "P0",
+            "v0.2"
+          ]
+        }
+      ]
+    },
+    "FE-05": {
+      "url": "https://github.com/brionac626/social-radar-frontend/milestone/5",
+      "closed": false,
+      "tasks": [
+        {
+          "url": "https://github.com/brionac626/social-radar-frontend/issues/9",
+          "done": false,
+          "tags": [
+            "feature",
+            "P1",
+            "v0.3"
+          ]
+        },
+        {
+          "url": "https://github.com/brionac626/social-radar-frontend/issues/10",
+          "done": false,
+          "tags": [
+            "feature",
+            "P1",
+            "v0.3"
+          ]
+        }
+      ]
+    },
+    "FE-06": {
+      "url": "https://github.com/brionac626/social-radar-frontend/milestone/6",
+      "closed": false,
+      "tasks": [
+        {
+          "url": "https://github.com/brionac626/social-radar-frontend/issues/11",
+          "done": false,
+          "tags": [
+            "feature",
+            "P0",
+            "v0.1"
+          ]
+        },
+        {
+          "url": "https://github.com/brionac626/social-radar-frontend/issues/12",
+          "done": false,
+          "tags": [
+            "feature",
+            "P1",
+            "v0.3"
+          ]
+        }
+      ]
+    }
+  }
+}
