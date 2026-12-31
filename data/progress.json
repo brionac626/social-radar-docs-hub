@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T11:13:37.502Z",
+  "at": "2026-12-31T11:57:33.996Z",
   "items": {
     "HUB-01": {
       "url": "https://github.com/brionac626/social-radar-docs-hub/milestone/1",
@@ -137,11 +137,13 @@
       "tasks": [
         {
           "url": "https://github.com/brionac626/social-radar-backend/issues/3",
-          "done": false,
+          "done": true,
           "tags": [
             "feature",
             "P0",
-            "v0.1"
+            "accepted",
+            "v0.1",
+            "collector"
           ]
         },
         {
@@ -150,7 +152,10 @@
           "tags": [
             "feature",
             "P0",
-            "v0.1"
+            "blocked",
+            "v0.1",
+            "collector",
+            "external-dependency"
           ]
         }
       ]
