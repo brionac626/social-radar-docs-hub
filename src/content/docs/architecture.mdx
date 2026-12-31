@@ -1,0 +1,46 @@
+---
+title: 系統架構與決策
+---
+import Diagram from '../../Diagram.astro'
+
+## C4 · 使用者與系統
+<Diagram code={`flowchart LR
+ user[個人使用者] --> radar[Social Radar]
+ radar --> sources[PTT / Threads]
+ radar --> ai[語意模型]
+ dev[開發者] --> hub[Docs Hub]
+ hub --> gh[GitHub Issues]`} />
+
+## 容器與資料流
+<Diagram code={`flowchart TD
+ web[Next.js] --> api[FastAPI]
+ schedule[APScheduler] --> collectors[平台收集器]
+ collectors --> normalize[去重與去識別化]
+ normalize --> db[(PostgreSQL + pgvector)]
+ db --> engine[分群與異常分析]
+ engine --> db
+ api --> db
+ contract[OpenAPI] -.-> web
+ contract -.-> api`} />
+
+## 資料關聯
+<Diagram code={`erDiagram
+ SOURCES ||--o{ MONITOR_TARGETS : tracks
+ MONITOR_TARGETS ||--o{ COLLECTION_JOBS : runs
+ SOURCES ||--o{ POSTS : provides
+ AUTHORS ||--o{ POSTS : writes
+ AUTHORS ||--o{ COMMENTS : writes
+ POSTS ||--o{ COMMENTS : receives
+ POSTS ||--o{ TOPIC_POSTS : includes
+ TOPICS ||--o{ TOPIC_POSTS : groups
+ TOPICS ||--o{ TOPIC_SNAPSHOTS : records
+ TOPICS ||--o{ ANALYSIS_RESULTS : summarizes
+ TOPICS ||--o{ ANOMALY_EVENTS : flags
+ TOPICS ||--o{ WATCHLISTS : saves`} />
+
+## ADR 001 · 三個倉庫
+Hub 管理規格，前後端分開發布。後端採模組化單體，排程只由一個 worker 執行，避免多個 API 副本重複抓取。初期用 PostgreSQL 同時保存向量及統計以簡化備份。
+## ADR 002 · 契約優先
+Hub 發布帶版本的 OpenAPI。前端以 openapi-typescript 產生型別，後端以 FastAPI 輸出比對。破壞性變更須升主版本並提供遷移說明。
+## ADR 003 · 隱私
+只在本機提供服務。來源限制優先於預設保存天數。跨平台追蹤限議題，避免推測個人身分。

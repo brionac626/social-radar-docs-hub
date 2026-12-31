@@ -1,0 +1,23 @@
+name: Validate
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci && npm run build && npm test
+      - run: |
+          export POSTGRES_PASSWORD=$(openssl rand -hex 24)
+          docker compose config -q
+          docker compose up -d --wait
+          curl -fsS --retry 15 --retry-all-errors http://localhost:4321/ > /dev/null
+          curl -fsS --retry 15 --retry-all-errors http://localhost:4010/api/v1/topics  -o /tmp/topics.json
+          grep 通勤 /tmp/topics.json
+          node scripts/mock.test.mjs
+          docker compose exec -T db psql -U postgres radar -c 'select vector_dims(array[1,2]::vector)'

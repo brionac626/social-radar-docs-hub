@@ -1,0 +1,15 @@
+---
+title: 開發進度
+tableOfContents: false
+template: splash
+---
+import Board from '../../Board'
+import Diagram from '../../Diagram.astro'
+import rows from '../../../data/roadmap.json'
+
+<Board client:load />
+
+## 里程碑依賴
+<Diagram code={'flowchart LR\n'+rows.flatMap(r=>r.dependencies.map(d=>d+' --> '+r.id)).join('\n')} />
+
+[產品需求](/product/) · [系統架構](/architecture/) · [分析規格](/metrics/) · [API 文件](/api/) · [啟動指南](/guide/)

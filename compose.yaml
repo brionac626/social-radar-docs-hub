@@ -1,0 +1,40 @@
+name: social-radar
+x-hub: &hub
+  image: node:24-bookworm-slim
+  working_dir: /app
+  volumes:
+    - .:/app:ro
+services:
+  docs:
+    tmpfs: [/app/.astro]
+    environment: {ASTRO_TELEMETRY_DISABLED: "1"}
+    <<: *hub
+    ports: ["127.0.0.1:4321:4321"]
+    command: node node_modules/astro/bin/astro.mjs preview --host 0.0.0.0
+  mock:
+    <<: *hub
+    ports: ["127.0.0.1:4010:4010"]
+    command: npm run mock -- -h 0.0.0.0
+  db:
+    image: pgvector/pgvector:pg17
+    environment:
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+      POSTGRES_DB: radar
+    ports: ["127.0.0.1:5432:5432"]
+    volumes:
+      - pg:/var/lib/postgresql/data
+      - ./scripts/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL","pg_isready -U postgres -d radar"]
+      interval: 5s
+      retries: 12
+  backend:
+    profiles: [product]
+    build: ../social-radar-backend
+    ports: ["127.0.0.1:8000:8000"]
+  frontend:
+    profiles: [product]
+    build: ../social-radar-frontend
+    ports: ["127.0.0.1:3000:3000"]
+volumes:
+  pg:

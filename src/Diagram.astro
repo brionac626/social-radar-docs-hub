@@ -1,0 +1,10 @@
+---
+const {code}=Astro.props
+---
+<pre class="mermaid">{code}</pre>
+<script>
+ import mermaid from 'mermaid'
+ mermaid.initialize({startOnLoad:false,securityLevel:'strict',theme:'neutral'})
+ await mermaid.run()
+</script>
+<style>.mermaid{background:white;color:#17252f;padding:1rem;border-radius:12px;overflow:auto}</style>

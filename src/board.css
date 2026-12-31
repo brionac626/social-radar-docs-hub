@@ -1,0 +1,61 @@
+.radar header {
+  background:
+    radial-gradient(ellipse at top right, #136465, transparent 68%), #092535;
+  color: white;
+  border-radius: 20px;
+  padding: clamp(20px, 5vw, 48px);
+}
+.radar header small {
+  color: #80f3d0;
+  letter-spacing: 0.16em;
+}
+.radar header h1 {
+  color: white;
+  font-size: 2.2rem;
+  margin: 0.6rem 0;
+}
+.radar header b {
+  font-size: 2rem;
+}
+.radar progress {
+  display: block;
+  width: 100%;
+  height: 0.65rem;
+  accent-color: #1cc69f;
+  margin-top: 1rem;
+}
+.radar .cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(178px, 1fr));
+  gap: 14px;
+  margin: 20px 0;
+}
+.radar button {
+  margin: 0;
+  padding: 20px;
+  text-align: left;
+  color: inherit;
+  font-weight: 650;
+  letter-spacing: 0.06em;
+  background: var(--sl-color-bg);
+  border: 1px solid var(--sl-color-gray-5);
+  border-radius: 14px;
+  cursor: pointer;
+}
+.radar button[aria-pressed="true"],
+.radar button:hover {
+  border-color: #14b997;
+  box-shadow: 0 0 0 1px #14b997;
+}
+.radar strong,
+.radar summary span {
+  color: var(--sl-color-text-accent);
+}
+.radar button strong,
+.radar summary span {
+  float: right;
+}
+.radar summary {
+  cursor: pointer;
+  padding-block: 0.4rem;
+}

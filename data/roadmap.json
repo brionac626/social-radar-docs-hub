@@ -1,0 +1,363 @@
+[
+  {
+    "id": "HUB-01",
+    "repo": "social-radar-docs-hub",
+    "title": "文件站",
+    "dependencies": [],
+    "tasks": [
+      {
+        "title": "初始化 Starlight 與開發規範",
+        "accept": "乾淨安裝可建置且內部連結有效",
+        "version": "v0.1"
+      },
+      {
+        "title": "建立三個公開遠端與範本",
+        "accept": "確認 main 與 CI 成功",
+        "version": "v0.1"
+      }
+    ]
+  },
+  {
+    "id": "HUB-02",
+    "repo": "social-radar-docs-hub",
+    "title": "需求與架構",
+    "dependencies": [
+      "HUB-01"
+    ],
+    "tasks": [
+      {
+        "title": "撰寫 PRD 與分析規則",
+        "accept": "列出三版功能與資料限制",
+        "version": "v0.1"
+      },
+      {
+        "title": "繪製 C4、資料流與 ERD",
+        "accept": "圖表可渲染且含決策紀錄",
+        "version": "v0.1"
+      }
+    ]
+  },
+  {
+    "id": "HUB-03",
+    "repo": "social-radar-docs-hub",
+    "title": "API 與環境",
+    "dependencies": [
+      "HUB-02"
+    ],
+    "tasks": [
+      {
+        "title": "定義 OpenAPI 與 Mock",
+        "accept": "驗證契約及中文回應",
+        "version": "v0.1"
+      },
+      {
+        "title": "啟動 Compose",
+        "accept": "資料庫、文件與 Mock 可用",
+        "version": "v0.1"
+      }
+    ]
+  },
+  {
+    "id": "HUB-04",
+    "repo": "social-radar-docs-hub",
+    "title": "開發儀表板",
+    "dependencies": [
+      "HUB-02"
+    ],
+    "tasks": [
+      {
+        "title": "顯示路線圖與相依",
+        "accept": "18 個節點可展開並篩選",
+        "version": "v0.1"
+      },
+      {
+        "title": "同步三倉進度",
+        "accept": "核對遠端 Issues 並測試離線降級",
+        "version": "v0.1"
+      }
+    ]
+  },
+  {
+    "id": "BE-01",
+    "repo": "social-radar-backend",
+    "title": "後端基礎",
+    "dependencies": [
+      "HUB-03"
+    ],
+    "tasks": [
+      {
+        "title": "建立 FastAPI 與健康檢查",
+        "accept": "pytest 驗證正常及斷線",
+        "version": "v0.1"
+      },
+      {
+        "title": "建立 Alembic 遷移",
+        "accept": "空庫可升級與回退",
+        "version": "v0.1"
+      }
+    ]
+  },
+  {
+    "id": "BE-02",
+    "repo": "social-radar-backend",
+    "title": "PTT 收集",
+    "dependencies": [
+      "BE-01"
+    ],
+    "tasks": [
+      {
+        "title": "解析文章與推噓",
+        "accept": "六個看板樣本含缺欄位",
+        "version": "v0.1"
+      },
+      {
+        "title": "增量更新與節流",
+        "accept": "重跑無重複且處理刪文",
+        "version": "v0.1"
+      }
+    ]
+  },
+  {
+    "id": "BE-03",
+    "repo": "social-radar-backend",
+    "title": "Threads 收集",
+    "dependencies": [
+      "BE-01"
+    ],
+    "tasks": [
+      {
+        "title": "驗證授權及配額",
+        "accept": "記錄真實可用欄位與限制",
+        "version": "v0.1"
+      },
+      {
+        "title": "搜尋分頁與去重",
+        "accept": "權杖失效可降級",
+        "version": "v0.1"
+      }
+    ]
+  },
+  {
+    "id": "BE-04",
+    "repo": "social-radar-backend",
+    "title": "趨勢 API",
+    "dependencies": [
+      "BE-02"
+    ],
+    "tasks": [
+      {
+        "title": "排程與規則分群",
+        "accept": "重啟不重複執行",
+        "version": "v0.1"
+      },
+      {
+        "title": "實作統計與排行",
+        "accept": "零基期、時區與缺值測試通過",
+        "version": "v0.1"
+      }
+    ]
+  },
+  {
+    "id": "BE-05",
+    "repo": "social-radar-backend",
+    "title": "AI 分析",
+    "dependencies": [
+      "BE-04"
+    ],
+    "tasks": [
+      {
+        "title": "向量分群與實體提取",
+        "accept": "抽查分群正確率達 85%",
+        "version": "v0.2"
+      },
+      {
+        "title": "摘要、情緒與立場",
+        "accept": "附來源、信心與費用，停機保留排行",
+        "version": "v0.2"
+      }
+    ]
+  },
+  {
+    "id": "BE-06",
+    "repo": "social-radar-backend",
+    "title": "跨平台與搜尋",
+    "dependencies": [
+      "BE-05"
+    ],
+    "tasks": [
+      {
+        "title": "議題對應與動態追蹤",
+        "accept": "比較平台內熱度及首次觀察時間",
+        "version": "v0.2"
+      },
+      {
+        "title": "全文搜尋與收藏",
+        "accept": "分頁及清單增刪改查通過",
+        "version": "v0.2"
+      }
+    ]
+  },
+  {
+    "id": "BE-07",
+    "repo": "social-radar-backend",
+    "title": "異常偵測",
+    "dependencies": [
+      "BE-06"
+    ],
+    "tasks": [
+      {
+        "title": "計算相似、同步、集中、重複與飆升",
+        "accept": "以自然爆紅及協同樣本對照",
+        "version": "v0.3"
+      },
+      {
+        "title": "解釋警示與複核",
+        "accept": "可追溯門檻及誤判紀錄",
+        "version": "v0.3"
+      }
+    ]
+  },
+  {
+    "id": "BE-08",
+    "repo": "social-radar-backend",
+    "title": "維運",
+    "dependencies": [
+      "BE-07"
+    ],
+    "tasks": [
+      {
+        "title": "歷史回放、CSV 與清理",
+        "accept": "依保存規則匯出與過期",
+        "version": "v0.3"
+      },
+      {
+        "title": "備份還原與監控",
+        "accept": "連續七天穩定運行且可復原",
+        "version": "v0.3"
+      }
+    ]
+  },
+  {
+    "id": "FE-01",
+    "repo": "social-radar-frontend",
+    "title": "前端基礎",
+    "dependencies": [
+      "HUB-03"
+    ],
+    "tasks": [
+      {
+        "title": "Next.js 版面與主題",
+        "accept": "手機與桌面均可操作",
+        "version": "v0.1"
+      },
+      {
+        "title": "產生 API 型別與 MSW",
+        "accept": "測試空白、錯誤與過期狀態",
+        "version": "v0.1"
+      }
+    ]
+  },
+  {
+    "id": "FE-02",
+    "repo": "social-radar-frontend",
+    "title": "即時總覽",
+    "dependencies": [
+      "FE-01"
+    ],
+    "tasks": [
+      {
+        "title": "統計卡與排行",
+        "accept": "四種排序與篩選可用",
+        "version": "v0.1"
+      },
+      {
+        "title": "趨勢及自動刷新",
+        "accept": "呈現各來源最後更新",
+        "version": "v0.1"
+      }
+    ]
+  },
+  {
+    "id": "FE-03",
+    "repo": "social-radar-frontend",
+    "title": "議題探索",
+    "dependencies": [
+      "FE-02"
+    ],
+    "tasks": [
+      {
+        "title": "基本議題詳情",
+        "accept": "原文、留言及生命週期可追溯",
+        "version": "v0.1"
+      },
+      {
+        "title": "AI 分析詳情",
+        "accept": "呈現摘要引用、關鍵字與立場",
+        "version": "v0.2"
+      }
+    ]
+  },
+  {
+    "id": "FE-04",
+    "repo": "social-radar-frontend",
+    "title": "平台比較",
+    "dependencies": [
+      "FE-03",
+      "BE-06"
+    ],
+    "tasks": [
+      {
+        "title": "平台並排比較",
+        "accept": "顯示時間差、觀點及取樣限制",
+        "version": "v0.2"
+      },
+      {
+        "title": "搜尋與關注清單",
+        "accept": "新增移除後重載仍正確",
+        "version": "v0.2"
+      }
+    ]
+  },
+  {
+    "id": "FE-05",
+    "repo": "social-radar-frontend",
+    "title": "異常中心",
+    "dependencies": [
+      "FE-04",
+      "BE-07"
+    ],
+    "tasks": [
+      {
+        "title": "異常排行與證據",
+        "accept": "可檢視相似內容及同步時間",
+        "version": "v0.3"
+      },
+      {
+        "title": "複核與事件回放",
+        "accept": "提交結果及回放可驗證",
+        "version": "v0.3"
+      }
+    ]
+  },
+  {
+    "id": "FE-06",
+    "repo": "social-radar-frontend",
+    "title": "設定與發布",
+    "dependencies": [
+      "FE-05",
+      "BE-08"
+    ],
+    "tasks": [
+      {
+        "title": "來源設定與健康狀態",
+        "accept": "可更新看板及關鍵字",
+        "version": "v0.1"
+      },
+      {
+        "title": "門檻、成本與端對端測試",
+        "accept": "Playwright 驗證手機桌面及鍵盤操作",
+        "version": "v0.3"
+      }
+    ]
+  }
+]
